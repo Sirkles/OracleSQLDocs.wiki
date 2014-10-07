@@ -1,0 +1,108 @@
+
+= Character Functions =
+
+== LOWER(string1) ==
+*Converts string1 to lower case
+=== LOWER Examples ===
+{{{
+#!SQL
+-- When Comparing values, must use lower in the WHERE 
+SELECT *
+FROM Student.myTable
+WHERE LOWER(inputValue) = DBvalue
+}}}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== UPPER(string1) ==
+*Converts string1 to Upper Case
+=== UPPER Examples ===
+{{{
+#!SQL
+#!SQL
+SELECT UPPER(CITY)
+from Student.Zipcode;	
+}}}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== INITCAP(string1) ==
+*Capitalizes first letter of string1
+===INITCAP Examples ===
+{{{
+#!SQL
+SELECT INITCAP(CITY)
+from Student.Zipcode;	
+}}}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== TRIM([LEADING|TRAILING|BOTH] trim_character FROM string1) == 
+* Trims **ALL** leading / trailing / both sides of a string of character(s)
+=== TRIM Examples===
+{{{
+#!SQL
+-- Trim leading zeroes -- 006610
+SELECT TRIM(LEADING '0' FROM Zip) as zip
+FROM Student.Zipcode;
+-- Returns 6610
+}}}
+{{{
+#!SQL
+-- Trim Trailing zeroes from 066100 --
+SELECT TRIM(TRAILING '0' FROM Zip) as zip
+FROM Student.Zipcode;
+-- Returns 0661 --
+}}}
+{{{
+#!SQL
+-- Trim Both Leading AND Trailing zeroes from 066100 --
+SELECT TRIM(BOTH '0' FROM Zip) as zip
+FROM Student.Zipcode;
+-- Returns 661 --
+}}}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== SUBSTR(string1, start_position, [length])
+* Cuts out a piece of a string and returns the cut
+=== SUBSTR Examples ===
+{{{
+#!SQL
+-- Returns the third through fifth values of the Last_Name
+SELECT Last_Name, SUBSTR(Last_Name, 3, 3)
+FROM Student.Student;
+}}}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+== CONCAT(string1, string2) == 
+* Concatenates two strings.
+=== CONCAT Examples ===
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== REPLACE(string1, string_to_replace, [replacement_string]) ==
+* Replaces a string with another string
+=== REPLACE Examples ===
+{{{
+#!SQL
+-- Replace the salutation of Mr. with Sir --
+SELECT REPLACE(Salutation, 'Mr.', 'Sir') as Salutation
+FROM Student.Student;
+}}}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== SOUNDEX(string1) ==
+*Returns Phonetic representation of string
+=== SOUNDEX Examples ===
+{{{
+#!SQL
+-- Sounds like Martin
+SELECT Last_Name
+FROM Student.Student
+Where SOUNDEX(Last_Name) = Soundex('Martin');
+}}}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+== LENGTH(string)
+* Counts the number of chars in a string
+=== LENGTH Examples === 
+{{{
+#!SQL
+
+SELECT Last_Name, LENGTH(Last_Name)
+FROM Student.Student;
+}}}
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
