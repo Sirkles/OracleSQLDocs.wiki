@@ -1,4 +1,3 @@
-
 = Number Functions =
 
 == ABS(Value) ==
@@ -8,6 +7,15 @@
 == SIGN(Value)==
 * Returns sign of given value. (-1,0,1)
 === SIGN Examples ===
+Code:
+```
+SELECT SIGN(-69), SIGN(666), SIGN(0)
+FROM DUAL;
+```
+Result:
+
+| SIGN(-69) | SIGN(666) | SIGN(0) |
+| -1 | 1 | 0 |
 
 == MOD(value, divisor) ==
 * Returns remainder
