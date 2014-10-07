@@ -1,6 +1,3 @@
-
-= Character Functions =
-
 == LOWER(string1) ==
 *Converts string1 to lower case
 === LOWER Examples ===
