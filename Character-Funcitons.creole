@@ -1,3 +1,4 @@
+
 = Character Functions =
 
 == LOWER(string1) ==
