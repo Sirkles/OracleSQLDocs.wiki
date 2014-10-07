@@ -1,4 +1,4 @@
-<<toc>>
+
 = Number Functions =
 
 == ABS(Value) ==
