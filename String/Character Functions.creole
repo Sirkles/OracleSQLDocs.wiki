@@ -1,6 +1,6 @@
 == LOWER(string1) ==
 *Converts string1 to lower case
-=== LOWER Examples ===
+=== Examples ===
 {{{
 -- When Comparing values, must use lower in the WHERE 
 SELECT *
@@ -11,7 +11,7 @@ WHERE LOWER(inputValue) = DBvalue
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == UPPER(string1) ==
 *Converts string1 to Upper Case
-=== UPPER Examples ===
+=== Examples ===
 {{{
 SELECT UPPER(CITY)
 from Student.Zipcode;	
@@ -20,7 +20,7 @@ from Student.Zipcode;
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == INITCAP(string1) ==
 *Capitalizes first letter of string1
-===INITCAP Examples ===
+=== Examples ===
 {{{
 SELECT INITCAP(CITY)
 from Student.Zipcode;	
@@ -29,7 +29,7 @@ from Student.Zipcode;
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == TRIM([LEADING|TRAILING|BOTH] trim_character FROM string1) == 
 * Trims **ALL** leading / trailing / both sides of a string of character(s)
-=== TRIM Examples===
+=== Examples ===
 {{{
 -- Trim leading zeroes -- 006610
 SELECT TRIM(LEADING '0' FROM Zip) as zip
@@ -52,7 +52,7 @@ FROM Student.Zipcode;
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == SUBSTR(string1, start_position, [length])
 * Cuts out a piece of a string and returns the cut
-=== SUBSTR Examples ===
+=== Examples ===
 {{{
 -- Returns the third through fifth values of the Last_Name
 SELECT Last_Name, SUBSTR(Last_Name, 3, 3)
@@ -62,11 +62,11 @@ FROM Student.Student;
 
 == CONCAT(string1, string2) == 
 * Concatenates two strings.
-=== CONCAT Examples ===
+=== Examples ===
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == REPLACE(string1, string_to_replace, [replacement_string]) ==
 * Replaces a string with another string
-=== REPLACE Examples ===
+=== Examples ===
 {{{
 -- Replace the salutation of Mr. with Sir --
 SELECT REPLACE(Salutation, 'Mr.', 'Sir') as Salutation
@@ -75,7 +75,7 @@ FROM Student.Student;
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == SOUNDEX(string1) ==
 *Returns Phonetic representation of string
-=== SOUNDEX Examples ===
+=== Examples ===
 {{{
 -- Sounds like Martin
 SELECT Last_Name
@@ -85,7 +85,7 @@ Where SOUNDEX(Last_Name) = Soundex('Martin');
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == LENGTH(string)
 * Counts the number of chars in a string
-=== LENGTH Examples === 
+=== Examples === 
 {{{
 SELECT Last_Name, LENGTH(Last_Name)
 FROM Student.Student;
