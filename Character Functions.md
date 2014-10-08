@@ -1,14 +1,17 @@
-<a href='#bob'>test </a>
-<a href='#last'>| Lower |</a>
-<a href='#last'>| Upper | </a>
-<a href='#last'>| InitCap |</a>
-<a href='#last'>| Trim |</a>
-<a href='#last'>| Concat | </a>
-<a href='#last'>| Soundex | </a>
-<a href='#last'>| Length | </a>
+<a href='#lower'>| Lower |</a>
+<a href='#upper'>| Upper | </a>
+<a href='#initcap'>| InitCap |</a>
+<a href='#trim'>| Trim |</a>
+<a href='#trim'>| Substr |</a>
+<a href='#concat'>| Concat | </a>
+<a href='#replace'>| Replace| </a>
+<a href='#soundex'>| Soundex | </a>
+<a href='#length'>| Length | </a>
 
+<a name=lower></a>
 
-## LOWER(string1)
+## LOWER(string1) <a name=lower></a>
+
 *Converts string1 to lower case
 ### Examples 
 
@@ -20,7 +23,7 @@ WHERE LOWER(inputValue) = DBvalue
 ```
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## UPPER(string1) 
+## UPPER(string1) <a name=upper></a>
 *Converts string1 to Upper Case
 ### Examples ===
 ```
@@ -50,7 +53,7 @@ Output:
 | Wichita |
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## TRIM([LEADING|TRAILING|BOTH] trim_character FROM string1)  
+## TRIM([LEADING|TRAILING|BOTH] trim_character FROM string1)  <a name=trim></a>
 * Trims **ALL** leading / trailing / both sides of a string of character(s)
 ### Examples 
 //Trim leading zeroes from 006610://
@@ -82,7 +85,7 @@ Output:
 | 661 |
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## SUBSTR(string1, start_position, [length])
+## SUBSTR(string1, start_position, [length]) <a name=substr></a>
 * Cuts out a piece of a string and returns the cut
 ### Examples 
 ```
@@ -92,11 +95,11 @@ FROM Student.Student;
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## CONCAT(string1, string2) 
+## CONCAT(string1, string2) <a name=concat></a>
 * Concatenates two strings.
 ### Examples 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## REPLACE(string1, string_to_replace, [replacement_string]) 
+## REPLACE(string1, string_to_replace, [replacement_string]) <a name=replace></a>
 * Replaces a string with another string
 ### Examples
 ```
@@ -105,7 +108,7 @@ SELECT REPLACE(Salutation, 'Mr.', 'Sir') as Salutation
 FROM Student.Student;
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## SOUNDEX(string1) 
+## SOUNDEX(string1) <a name=soundex></a>
 *Returns Phonetic representation of string
 ### Examples 
 ```
@@ -115,7 +118,7 @@ FROM Student.Student
 Where SOUNDEX(Last_Name) = Soundex('Martin');
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## LENGTH(string)
+## LENGTH(string) <a name=length></a>
 * Counts the number of chars in a string
 ### Examples
 ```
@@ -125,4 +128,3 @@ FROM Student.Student;
 ++++++++++++++++++++++++++++++++++
 
 <a name=last>last part</a>
-<a name=bob>This is last part of the page</a>
