@@ -44,7 +44,7 @@ markdown doesn't like the vertical bars in tables
 -->
 <table>
     <tr>
-        <th>'wow' || 'such' || 'sql'</th>
+        <th>'wow' || ' ' || 'such' || 'sql'</th>
     </tr>
     <tr>
         <td>wow suchsql</td>
