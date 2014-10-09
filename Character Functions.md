@@ -131,7 +131,7 @@ Output:
 _Get the first characters of first and last name_
 ```
 SELECT First_Name || ' ' || Last_Name as Full_Name, 
-                       SUBSTR(First_Name, 1, 1) || SUBSTR(Last_Name, 1,1) as Initials
+              SUBSTR(First_Name, 1, 1) || SUBSTR(Last_Name, 1,1) as Initials
 FROM Student.Student;
 ```
 Output:
@@ -159,6 +159,7 @@ SELECT First_NAME || ' ' || Last_Name as FULL_NAME
 FROM Student.Student
 ```
 Output:
+
 | FULL_NAME |
 |:----------|
 | Chad Jensen |
