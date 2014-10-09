@@ -1,7 +1,12 @@
-<a href='#plus'>| (+) Operator |</a>
-<a href='#minus'>| (-) Operator |</a>
-<a href='#strchar'>| String/Character Operators |</a>
-<a href='#compar'>| Comparison Operators |</a>
+|Contents|
+|:-------|
+|<a href="#overview">Overview</a>|
+|<a href='#plus'>(+) Operator</a>|
+|<a href='#minus'>(-) Operator</a>
+|<a href='#strchar'>String/Character Operators</a>|
+|<a href='#compar'>Comparison Operators</a>|
+
+# Overview
 
 There are many operators in SQL, most of them are the same as other scripting/programming languages.
 
