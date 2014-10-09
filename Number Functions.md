@@ -1,12 +1,7 @@
 # Number Functions 
 
-<a href='#abs'>| ABS |</a>
-<a href='#sign'>| SIGN |</a>
-<a href='#mod'>| MOD |</a>
-<a href='#round'>| ROUND |</a>
-<a href='#trunc'>| TRUNC |</a>
-<a href='#floor'>| FLOOR |</a>
-<a href='#ceil'>| CEIL |</a>
+|<a href='#abs'> ABS </a> | <a href='#sign'> SIGN </a>|<a href='#mod'> MOD </a>|<a href='#round'> ROUND </a>|<a href='#trunc'> TRUNC </a>|<a href='#floor'> FLOOR </a>|<a href='#ceil'> CEIL </a>|
+|:---|:---|:---|:---|:---|:---|:---|
 ***
 
 
@@ -106,7 +101,8 @@ Output:
 
 ### Examples 
 ```
-SELECT TRUNC(638.51,0), TRUNC(638.51), TRUNC(638.51, -1),  TRUNC(638.51, 1), TRUNC(638.51, -2)
+SELECT TRUNC(638.51,0), TRUNC(638.51), TRUNC(638.51, -1), 
+                        TRUNC(638.51, 1), TRUNC(638.51, -2)
 FROM Dual;
 ```
 Output:
