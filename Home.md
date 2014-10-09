@@ -4,6 +4,6 @@ Welcome to the OracleSQLDocs wiki!
     <li><a class="selected" title="Home">Home</a></li>
     <li><a href="Character-Functions" title="Character Functions">Character Functions</a></li>
     <li><a href="Number-Functions" title="Number-Functions">Number Functions</a></li>
-    <li><a href="Date-Types" title="Date Types">Date</a></li>
+    <li><a href="Date-Manipulation" title="Date Manipulation">Date Manipulation</a></li>
     <li><a href="Operators" title="Operators">Operators</a></li>
 </ul>
