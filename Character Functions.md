@@ -1,13 +1,8 @@
 # Character Manipulator Functions
-<a href='#lower'>| Lower |</a>
-<a href='#upper'>| Upper | </a>
-<a href='#initcap'>| InitCap |</a>
-<a href='#trim'>| Trim |</a>
-<a href='#trim'>| Substr |</a>
-<a href='#concat'>| Concat | </a>
-<a href='#replace'>| Replace| </a>
-<a href='#soundex'>| Soundex | </a>
-<a href='#length'>| Length | </a>
+
+|<a href='#lower'> Lower </a> | <a href='#upper'> Upper </a> | <a href='#initcap'> InitCap </a> | <a href='#trim'> Trim </a>| <a href='#trim'> Substr </a> | <a href='#concat'> Concat </a> | <a href='#replace'> Replace </a> | <a href='#soundex'> Soundex  </a>| <a href='#length'> Length </a> |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+
 
 ## LOWER(string1) <a name=lower></a>
 
@@ -104,7 +99,7 @@ Output:
 |:----|
 | 0661 |
 
-3. _Trim Both Leading, and Trailing 0's from 066100_
+_Trim Both Leading, and Trailing 0's from 066100_
 ```
 SELECT TRIM(BOTH '0' FROM '066100') as Zip
 FROM Dual;
@@ -120,16 +115,55 @@ Output:
 * Cuts out a piece of a string and returns the cut
 
 ### Examples 
+_Select the third through sixth values of Last_Name_
 ```
--- Returns the third through fifth values of the Last_Name
-SELECT Last_Name, SUBSTR(Last_Name, 3, 3)
+SELECT Last_Name, SUBSTR(Last_Name, 3, 4)
 FROM Student.Student;
 ```
+Output:
+
+| Last_Name | SUBSTR(Last_Name, 3, 4) |
+|:----------|:-----------------------|
+| Jensen | nsen |
+| Kennedy | nned |
+
+
+_Get the first characters of first and last name_
+```
+SELECT First_Name || ' ' || Last_Name as Full_Name, 
+                       SUBSTR(First_Name, 1, 1) || SUBSTR(Last_Name, 1,1) as Initials
+FROM Student.Student;
+```
+Output:
+
+| FULL_NAME | Initials|
+|:----------|:--------|
+| Josh Kennedy | JK |
+| Chad Jensen | CJ |
+
 ***
 <a name=concat></a>
 
 ## CONCAT(string1, string2) 
 * Concatenates two strings.
+* The || is an extension of the Concat function. 
+      * For Example: First_Name || Last_Name = CONCAT(First_Name,Last_Name)
+      * For the purpose of readability, use || .
+```
+-- BAD CODE. DO NOT USE THIS
+SELECT CONCAT(First_Name, CONCAT(' ', Last_Name))
+FROM Student.Student
+
+-- THIS IMPLEMENTATION IS BETTER
+SELECT First_NAME || ' ' || Last_Name as FULL_NAME
+FROM Student.Student
+```
+Output:
+| FULL_NAME |
+|:----------|
+| Chad Jensen |
+| Josh Kenedy |
+
 
 ###Examples 
 ***
@@ -146,23 +180,51 @@ FROM Student.Student;
 ***
 
 ## SOUNDEX(string1) <a name=soundex></a>
-*Returns Phonetic representation of string
+* Returns Phonetic representation of string
 
 ### Examples 
 ```
--- Sounds like Martin
-SELECT Last_Name
+-- Sounds like Diana
+SELECT First_Name
 FROM Student.Student
-WHERE SOUNDEX(Last_Name) = Soundex('Martin');
+WHERE SOUNDEX(First_Name) = SOUNDEX('Diana');
 ```
+| FIRST_NAME |
+|:-----------|
+| Diana |
+| Dihanna |
+| Dyanah |
+
+
 ***
 
 ## LENGTH(string) <a name=length></a>
 * Counts the number of chars in a string
 
 ### Examples
+_Count number of characters of string_
 ```
-SELECT Last_Name, LENGTH(Last_Name)
+SELECT First_Name, LENGTH(First_Name)
 FROM Student.Student;
 ```
+Output:
+
+| FIRST_NAME | LENGTH(Last_Name) |
+|:-----------|:------------------|
+| Josh | 4 |
+| Chad | 4 |
+| Frank | 5 |
+
+```
+SELECT First_Name
+FROM Student.Student
+WHERE LENGTH(First_Name) = 4;
+```
+Output:
+
+| FIRST_NAME |
+|:-----------|
+| Josh | 4 |
+| Chad | 4 |
+
 ++++++++++++++++++++++++++++++++++
