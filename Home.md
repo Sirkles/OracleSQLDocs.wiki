@@ -8,4 +8,3 @@ Welcome to the OracleSQLDocs wiki!
     <li><a href="Date-Manipulation" title="Date Manipulation">Date Manipulation</a></li>
     <li><a href="Operators" title="Operators">Operators</a></li>
 </ul>
-Aggregate Functions
