@@ -16,10 +16,14 @@ For these examples, they will be using the INVENTORY table defined below.
 | Cellular Smart Phone | 100 | 500.00 | 6103495827 |
 | Brand New Video Game | 500 | 60.00 | NULL |
 | Monster® Energy Drink | 25 | 2.00 | 8429071365 |
+| Monster® Energy Drink | 23 | 2.00 | 8429071366 |
 | Baseball | 100 | 2.00 | 1587432096 |
 | Mountain Dew® Voltage™ | 50 | 1.25 | 1305764928 |
 | Cheddar Cheese | 25 | 1.00 | 4631078925 |
 | Cheddar Cheese | 10 | 5.55 | 7023615849 |
+| Cheddar Cheese | 32 | 2.30 | 9801072326 |
+| Cheddar Cheese | 12 | 3.29 | 6673246795 |
+| Cheddar Cheese | 15 | 7.43 | 5938929012 |
 | Box of Dozen Donuts | 30 | 4.99 | 9283740651 |
 
 ## AVG() <a name=avg></a>
@@ -28,6 +32,7 @@ For these examples, they will be using the INVENTORY table defined below.
 
 ## COUNT() <a name=count></a>
 * Returns the number of items in a column.
+* Does not count null columns
 
 Syntax:
 ```
@@ -43,7 +48,39 @@ Output:
 
 | COUNT(PRODUCT_ID) |
 |-------------------|
-| 10 |
+| 15 |
+
+_Count number of occurrences, and display count as separate column_
+```
+SELECT NAME, COUNT(*)
+FROM INVENTORY
+GROUP BY NAME
+```
+Output: (to preserve space, I will only show some rows)
+
+| NAME | COUNT(*) |
+|:-----|:---------|
+| Box of Crackers | 1 |
+| Bottled Water | 1 |
+| Monster® Energy Drink | 2 |
+| Cheddar Cheese | 5 |
+| Box of Dozen Donuts | 1|
+
+_Limit Output to display a range_
+```
+SELECT NAME, COUNT(*)
+FROM INVENTORY
+GROUP BY NAME
+HAVING COUNT(*) => 2 AND COUNT(*) <=5
+```
+Output:
+
+| NAME | COUNT(*) |
+|:-----|:---------|
+| Monster® Energy Drink | 2 |
+| Cheddar Cheese | 5 |
+
+
 ***
 
 ## FIRST() <a name=first></a>
@@ -69,8 +106,7 @@ MIN(COLUMN_NAME)
 ```
 SELECT NAME, PRICE
 FROM INVENTORY
-WHERE
-PRICE = (SELECT MIN(PRICE) FROM INVENTORY)
+WHERE PRICE = (SELECT MIN(PRICE) FROM INVENTORY)
 ```
 Outputs:
 
@@ -95,5 +131,17 @@ Outputs:
 
 | SUM(PRICE) |
 |------------|
-| 588.79 |
+| 601.81 |
+
+_Format Sum as Dollar_
+```
+SELECT TO_CHAR(SUM(PRICE), '$999,999.00') as Sum_Formatted
+from student.course_revenue;
+```
+Output:
+
+| Sum_Formatted |
+|:--------------|
+| $601.81 |
+
 ***
