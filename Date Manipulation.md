@@ -1,0 +1,85 @@
+# Date Related Functions 
+
+| <a href='#format'> Formatting </a> | <a href='#calc'> Calculate Dates </a> |<a href='#query'> Query Date Matches </a>
+|:---|:---|:---|
+
+
+## Date Related Functions  
+* TO_DATE(string, fo-rm-at)
+   * Purpose:  Convert a date to a string.
+* TO_Char(value, fo-rm-at)
+   * Purpose:  Convert a string to a date.
+* <a href='#months'>  ADD_MONTHS(DATE, (+/-)numMonths) </a>
+   * **Easily add months to date**
+* <a href='#days'> TO_DATE(DATE, 'FO-RM-AT') operator (+/-)numDays  </a>
+   * **Easily add/subtract days**
+
+## Formatting <a name=format></a>
+_Change display of Date format of column:_
+```
+SELECT Col_Date, TO_CHAR(Col_Date, 'MM/DD/YYYY') as "Formatted"
+FROM Student.Date_Example;
+```
+
+_Show Minutes and Seconds on result, but query comparing only Days, Month and Year_
+```
+SELECT Student_ID, TO_CHAR(Enroll_Date, 'DD-MON-YYYY HH24:MI:SS')
+FROM Student.Enrollment
+WHERE TRUNC(Enroll_Date) = TO_DATE('07-FEB-2007', 'DD-MON-YYYY');
+```
+***
+
+
+## Calculating Dates <a name=calc></a>
+
+_Calculate days passed_
+```
+SELECT TO_DATE('01-JAN-2015', 'DD-MON-YYYY')-TRUNC(sysdate)int, 
+                         TO_DATE('01-JAN-2015', 'DD-MON-YYYY')-sysdate dec
+FROM Dual;
+```
+
+_Future Dates and Times_
+```
+SELECT TO_CHAR(sysdate, 'MM/DD HH24:MI:SS')as NOW,
+TO_CHARr(sysdate +3/24, 'MM/DD HH24:MI:SS') as NOW_PLUS_3hrs,
+TO_CHAR(sysdate +1, 'MM/DD HH24:MI:SS') as NOW_PLUS_1day
+FROM Dual;
+```
+
+<a name=days></a>
+_Easily add/subtract days from current date_
+```
+Select TO_date('02-MAR-14', 'DD-MON-YYYY') - 10
+from dual;
+```
+
+<a name=months></a>
+_Easily add/subtract months from current date_
+```
+Select ADD_MONTHS('02-MAR-14',-1) 
+FROM Dual;
+```
+***
+
+## Querying Data <a name=query></a>
+_Query database based on Date Criteria_
+```
+SELECT Last_name, Registration_Date
+FROM Student.Student
+WHERE Registration_Date = TO_DATE('22-Jan-2007','DD-MON-YYYY');
+```
+
+_Return results of Month value from column_
+```
+SELECT TO_CHAR(Start_Date_Time, 'DD-MON-YYYY') "Start Date",
+                              Extract(MONTH FROM Start_Date_Time) "MONTH"
+FROM Student.Section;
+```
+
+_Find Entries that ONLY use inputted Month Value_
+```
+SELECT TO_CHAR(Start_Date_Time, 'DD-MON-YYYY') "Start Date"
+FROM Student.Section
+WHERE Extract(MONTH from start_date_time) = 4;
+```
