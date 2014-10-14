@@ -14,7 +14,8 @@
 * <a href='#days'> TO_DATE(DATE, 'FO-RM-AT') operator (+/-)numDays  </a>
    * **Easily add/subtract days**
 
-## Formatting <a name=format></a>
+<a name=format></a>
+## Formatting 
 _Change display of Date format of column:_
 ```
 SELECT Col_Date, TO_CHAR(Col_Date, 'MM/DD/YYYY') as "Formatted"
@@ -29,8 +30,8 @@ WHERE TRUNC(Enroll_Date) = TO_DATE('07-FEB-2007', 'DD-MON-YYYY');
 ```
 ***
 
-
-## Calculating Dates <a name=calc></a>
+<a name=calc></a>
+## Calculating Dates
 
 _Calculate days passed_
 ```
@@ -46,23 +47,23 @@ TO_CHARr(sysdate +3/24, 'MM/DD HH24:MI:SS') as NOW_PLUS_3hrs,
 TO_CHAR(sysdate +1, 'MM/DD HH24:MI:SS') as NOW_PLUS_1day
 FROM Dual;
 ```
-
 <a name=days></a>
+
 _Easily add/subtract days from current date_
 ```
 Select TO_date('02-MAR-14', 'DD-MON-YYYY') - 10
 from dual;
 ```
-
 <a name=months></a>
+
 _Easily add/subtract months from current date_
 ```
 Select ADD_MONTHS('02-MAR-14',-1) 
 FROM Dual;
 ```
 ***
-
-## Querying Data <a name=query></a>
+<a name=query></a>
+## Querying Data 
 _Query database based on Date Criteria_
 ```
 SELECT Last_name, Registration_Date
