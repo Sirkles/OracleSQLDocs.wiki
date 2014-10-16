@@ -84,3 +84,10 @@ SELECT TO_CHAR(Start_Date_Time, 'DD-MON-YYYY') "Start Date"
 FROM Student.Section
 WHERE Extract(MONTH from start_date_time) = 4;
 ```
+
+_List number of students enrolled on January 30, 2007_
+```
+SELECT count(*) as "Students enrolled on 1/30/2007"
+FROM Student.Enrollment
+where trunc(enroll_date) = '30-JAN-2007';
+```
