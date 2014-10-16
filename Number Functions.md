@@ -1,7 +1,7 @@
 # Number Functions 
 
-|<a href='#abs'> ABS </a> | <a href='#sign'> SIGN </a>|<a href='#mod'> MOD </a>|<a href='#round'> ROUND </a>|<a href='#trunc'> TRUNC </a>|<a href='#floor'> FLOOR </a>|<a href='#ceil'> CEIL </a>|
-|:---|:---|:---|:---|:---|:---|:---|
+|<a href='#abs'> ABS </a> | <a href='#sign'> SIGN </a>|<a href='#mod'> MOD </a>|<a href='#round'> ROUND </a>|<a href='#trunc'> TRUNC </a>|<a href='#floor'> FLOOR </a>|<a href='#ceil'> CEIL </a>| <a href='#between'> BETWEEN </a> |
+|:---|:---|:---|:---|:---|:---|:---|:---|
 ***
 
 
@@ -145,4 +145,23 @@ Output:
 | CEIL(5.33) | CEIL(.99) | CEIL(1.0001) | 
 |:-----------|:----------|:-------------|
 | 6 | 1 | 2 |
+***
+
+<a name=between></a>
+## BETWEEN value and value2
+* Returns a range of numbers between value1, and value 2
+* NOT BETWEEN will return numbers outside this range
+
+### Examples
+
+```
+SELECT Section_ID
+FROM Student.Section
+Where Section_ID between 10 and 90;
+```
+```
+SELECT Section_ID
+FROM Student.Section
+Where Section_ID NOT BETWEEN 10 and 90;
+```
 ***
