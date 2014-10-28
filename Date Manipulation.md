@@ -64,6 +64,13 @@ FROM Dual;
 ***
 <a name=query></a>
 ## Querying Data 
+
+_Today's Date_
+```
+Select TO_CHAR(SYSDATE, 'MONTH DD, YYYY') as "Current Date"
+From Dual;
+```
+
 _Query database based on Date Criteria_
 ```
 SELECT Last_name, Registration_Date
