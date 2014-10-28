@@ -10,3 +10,6 @@ Welcome to the OracleSQLDocs wiki!
     <li><a href="Subqueries" title="Subqueries">Subqueries</a></li>
     <li><a href="Table-List" title="Table-List">Table List</a></li>
 </ul>
+
+Table joins: 
+http://www.dotnet-tricks.com/Tutorial/sqlserver/W1aI140312-Different-Types-of-SQL-Joins.html
