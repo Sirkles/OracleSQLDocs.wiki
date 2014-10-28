@@ -7,4 +7,6 @@ Welcome to the OracleSQLDocs wiki!
     <li><a href="Aggregate Functions" title="Aggregate Functions">Aggregate Functions</a></li>
     <li><a href="Date-Manipulation" title="Date Manipulation">Date Manipulation</a></li>
     <li><a href="Operators" title="Operators">Operators</a></li>
+    <li><a href="Subqueries" title="Subqueries">Subqueries</a></li>
+    <li><a href="Table-List" title="Table-List">Table List</a></li>
 </ul>
