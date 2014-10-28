@@ -98,3 +98,11 @@ SELECT count(*) as "Students enrolled on 1/30/2007"
 FROM Student.Enrollment
 where trunc(enroll_date) = '30-JAN-2007';
 ```
+
+_Count Days that started between April 7th, and April 30th_
+```
+Select Start_Date_Time, Count(*) 
+From Student.Section
+Where TRUNC(Start_Date_Time) BETWEEN To_Date('07-April-07') and to_date('30-April-07')
+group by start_date_time;
+```
