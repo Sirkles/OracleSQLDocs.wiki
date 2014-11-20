@@ -9,6 +9,7 @@ Welcome to the OracleSQLDocs wiki!
     <li><a href="Operators" title="Operators">Operators</a></li>
     <li><a href="Subqueries" title="Subqueries">Subqueries</a></li>
     <li><a href="Table-List" title="Table-List">Table List</a></li>
+    <li><a href="PL---SQL-Quick-Tips" title="PL SQL QUICK Tips">PL SQL Quick Tips</a></li>
 </ul>
 
 Table joins: 
