@@ -14,3 +14,6 @@ Welcome to the OracleSQLDocs wiki!
 
 Table joins: 
 http://www.dotnet-tricks.com/Tutorial/sqlserver/W1aI140312-Different-Types-of-SQL-Joins.html
+
+PL SQL Exception List:
+https://docs.oracle.com/cd/B10501_01/appdev.920/a96624/07_errs.htm
