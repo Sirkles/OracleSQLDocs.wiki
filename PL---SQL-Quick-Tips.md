@@ -68,9 +68,9 @@ _Loop Backwards_
 ```
   IF myValue < 10 THEN
     DBMS_OUTPUT.PUT_LINE('Value is less than 10);
-  ELSIF n_avgSal > 12 THEN
-     DBMS_OUTPUT.PUT_LINE('Value is greater than 12);
+  ELSIF n_avgSal > 10 THEN
+     DBMS_OUTPUT.PUT_LINE('Value is greater than 10);
   ELSE 
-      DBMS_OUTPUT.PUT_LINE('Value is 11);
+      DBMS_OUTPUT.PUT_LINE('Value is 10);
   END IF;
 ```
