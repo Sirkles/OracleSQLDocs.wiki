@@ -29,3 +29,28 @@ BEGIN
 
 END; 
 ```
+
+* New Student, with a Student ID +1 greater than the current max student id.
+
+```
+DECLARE
+
+nextStuID Number:= 0;
+
+BEGIN
+
+  select max(student_id)
+  into nextStuID
+  from STUDENT_COPY;
+  
+  nextStuID := nextStuID + 1;
+  
+  insert into student_copy (STUDENT_ID, SALUTATION, FIRST_NAME, LAST_NAME,
+  STREET_Address, ZIP, PHONE, EMPLOYER, REGISTRATION_DATE, CREATED_BY, 
+  CREATED_DATE, MODIFIED_BY, MODIFIED_DATE)
+  VALUES (nextStuID, 'Mr.', 'Chad', 'Jensen', 
+  'Awesome Street', '66666', '123123123', 'Cerner', 
+  '20-APR-01', 'CJENSE14','20-APR-01','CJENSE14','20-APR-01');
+
+END;
+```
