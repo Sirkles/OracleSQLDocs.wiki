@@ -62,6 +62,19 @@ ResultSet rs = myStatement.executeQuery("Select course_no From student.course");
 			}
 ```
 
+_Soundex_
+```
+			ResultSet rs = myStatement.executeQuery("select name from employee_copy where soundex(name) = soundex('Merry')");
+	
+			while(rs.next()){
+				++count;
+				name = rs.getString(1);
+				String DeleteStatement1 = "Delete from employee_copy " +  "Where name = '" + name + "'";
+				myStatement2.executeUpdate(DeleteStatement1);
+			}
+			System.out.println("records deleted: " + count);
+```
+
 ***
 
 # Update 
