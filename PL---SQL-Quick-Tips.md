@@ -74,3 +74,6 @@ _Loop Backwards_
       DBMS_OUTPUT.PUT_LINE('Value is 10);
   END IF;
 ```
+
+
+Exceptions: https://docs.oracle.com/cd/A97630_01/appdev.920/a96624/07_errs.htm
